@@ -1,0 +1,280 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--sidebar:#1a6abf;--sidebar-dark:#1558a0;--sidebar-hover:rgba(255,255,255,0.12);
+--white:#fff;--page:#f4f6fb;--card:#fff;
+--text:#2c3e50;--muted:#7f8c9a;--border:#e2e8f0;
+--blue:#2980e8;--orange:#f97316;--green:#22c55e;
+--blue-light:#e8f1fd;--orange-light:#fff3e0;--green-light:#e6fff0;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--page);color:var(--text);min-height:600px}
+.shell{display:flex;min-height:600px}
+
+/* SIDEBAR */
+.sidebar{width:200px;flex-shrink:0;background:var(--sidebar);display:flex;flex-direction:column;color:#fff}
+.brand{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,0.15)}
+.brand-logo{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.brand-icon{width:34px;height:34px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-icon i{color:var(--sidebar);font-size:18px}
+.brand-text{line-height:1.2;font-size:11px}
+.brand-text span{display:block;font-size:9px;font-weight:400;opacity:.75;letter-spacing:1px}
+.avatar-section{padding:20px 16px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.15)}
+.avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.avatar i{font-size:28px;color:#fff}
+.avatar-name{font-size:13px;font-weight:600;color:#fff}
+.nav{padding:8px 0;flex:1}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;font-size:13px;color:rgba(255,255,255,0.85);border-left:3px solid transparent;transition:all .15s}
+.nav-item:hover{background:var(--sidebar-hover);color:#fff}
+.nav-item.active{background:var(--sidebar-hover);color:#fff;border-left-color:#fff;font-weight:600}
+.nav-item i{font-size:16px;opacity:.85}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar-left{font-size:14px;color:var(--muted)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.tb-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.tb-icon i{font-size:18px;color:var(--muted)}
+.tb-icon:hover{background:var(--page)}
+.badge{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#ef4444;border:1.5px solid #fff}
+.tb-search{display:flex;align-items:center;gap:6px;background:var(--page);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:13px;color:var(--muted);cursor:pointer}
+.tb-search i{font-size:15px}
+.logout-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--text);font-family:inherit}
+.logout-btn:hover{background:var(--page)}
+
+.content{padding:20px 24px;flex:1;overflow-y:auto}
+
+/* SECTION HEADER */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.section-title i{font-size:14px;color:var(--muted)}
+.tab-group{display:flex;gap:4px}
+.tab{padding:5px 12px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--muted)}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.stat-card{border-radius:12px;padding:16px 18px;position:relative;overflow:hidden;min-height:100px}
+.stat-card.blue{background:linear-gradient(135deg,#2980e8,#1a6abf)}
+.stat-card.orange{background:linear-gradient(135deg,#f97316,#ea580c)}
+.stat-card.green{background:linear-gradient(135deg,#22c55e,#15803d)}
+.stat-card-label{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:4px;font-weight:500}
+.stat-card-sub{font-size:10px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.stat-card-value{font-size:26px;font-weight:700;color:#fff;line-height:1}
+.view-detail{position:absolute;top:12px;right:14px;font-size:10px;color:rgba(255,255,255,.7);cursor:pointer;display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.15);border-radius:4px;padding:3px 7px}
+.view-detail:hover{background:rgba(255,255,255,.25)}
+.stat-icon{position:absolute;bottom:-8px;right:-8px;font-size:64px;color:rgba(255,255,255,.1)}
+
+/* BOTTOM ROW */
+.bottom-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+
+/* CHART CARD */
+.chart-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:18px}
+.chart-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.chart-card-title{font-size:14px;font-weight:600}
+.legend{display:flex;gap:12px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.leg-dot{width:8px;height:8px;border-radius:50%}
+.chart-selector{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:5px 10px;cursor:pointer}
+.chart-selector i{font-size:14px}
+.chart-placeholder{height:180px;background:var(--page);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted)}
+.chart-placeholder i{font-size:36px;opacity:.35}
+.chart-placeholder span{font-size:12px;opacity:.5}
+
+/* ACTIVITY CARD */
+.activity-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:18px}
+.activity-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.activity-title{font-size:14px;font-weight:600}
+.activity-more{color:var(--muted);cursor:pointer;font-size:16px;line-height:1}
+.activity-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none;padding-bottom:0}
+.user-av{width:34px;height:34px;border-radius:50%;background:#e8f1fd;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.user-av i{font-size:16px;color:var(--blue)}
+.act-name{font-size:13px;font-weight:600;color:var(--text)}
+.act-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);vertical-align:middle;margin-left:4px}
+.act-action{font-size:11px;color:var(--muted);margin-top:1px}
+.act-time{font-size:10px;color:var(--muted);white-space:nowrap;margin-left:auto;padding-top:2px}
+</style>
+
+<h2 class="sr-only">Find Any Service admin dashboard with overview stats, total sale chart, and user activity feed</h2>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <div class="brand-icon"><i class="ti ti-tools" aria-hidden="true"></i></div>
+        <div class="brand-text">Find Any Service<span>.com</span></div>
+      </div>
+    </div>
+    <div class="avatar-section">
+      <div class="avatar"><i class="ti ti-user-circle" aria-hidden="true"></i></div>
+      <div class="avatar-name">Super Admin</div>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-item active"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard</div>
+      <div class="nav-item"><i class="ti ti-users" aria-hidden="true"></i>Member Listings</div>
+      <div class="nav-item"><i class="ti ti-cloud-upload" aria-hidden="true"></i>Bulk Upload</div>
+      <div class="nav-item"><i class="ti ti-speakerphone" aria-hidden="true"></i>Create Campaign</div>
+      <div class="nav-item"><i class="ti ti-list" aria-hidden="true"></i>Campaign List</div>
+      <div class="nav-item"><i class="ti ti-mail" aria-hidden="true"></i>Mail List</div>
+      <div class="nav-item"><i class="ti ti-settings" aria-hidden="true"></i>Manage Services</div>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-left">Welcome back, <strong>Super Admin</strong></span>
+      <div class="topbar-right">
+        <div class="tb-search"><i class="ti ti-search" aria-hidden="true"></i>Search…</div>
+        <div class="tb-icon" title="Notifications"><i class="ti ti-bell" aria-hidden="true"></i><span class="badge"></span></div>
+        <div class="tb-icon" title="Cart"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span class="badge"></span></div>
+        <div class="tb-icon" title="Settings"><i class="ti ti-settings" aria-hidden="true"></i></div>
+        <button class="logout-btn"><i class="ti ti-logout" aria-hidden="true" style="font-size:13px;vertical-align:-2px;margin-right:4px"></i>Log Out</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="section-head">
+        <div class="section-title"><i class="ti ti-chevron-right" aria-hidden="true"></i>Overview</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="tab-group">
+            <div class="tab active">today</div>
+            <div class="tab">month</div>
+            <div class="tab">year</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-card-sub">#today</div>
+          <div class="stat-card-label">Overall Sale</div>
+          <div class="stat-card-value">1231</div>
+          <div class="view-detail"><i class="ti ti-external-link" style="font-size:9px" aria-hidden="true"></i>View Detail</div>
+          <i class="ti ti-tag stat-icon" aria-hidden="true"></i>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-card-sub">#today</div>
+          <div class="stat-card-label">Overall Visited</div>
+          <div class="stat-card-value">1446</div>
+          <div class="view-detail"><i class="ti ti-external-link" style="font-size:9px" aria-hidden="true"></i>View Detail</div>
+          <i class="ti ti-users stat-icon" aria-hidden="true"></i>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-card-sub">#today</div>
+          <div class="stat-card-label">Overall Growth</div>
+          <div class="stat-card-value">65%</div>
+          <div class="view-detail"><i class="ti ti-external-link" style="font-size:9px" aria-hidden="true"></i>View Detail</div>
+          <i class="ti ti-trending-up stat-icon" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title"><i class="ti ti-chevron-right" aria-hidden="true"></i>Secondary</div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="chart-card">
+          <div class="chart-card-head">
+            <div>
+              <div class="chart-card-title">Total Sale</div>
+              <div class="legend" style="margin-top:6px">
+                <div class="leg-item"><div class="leg-dot" style="background:#2980e8"></div>section 1</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#f97316"></div>section 2</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="chart-selector"><i class="ti ti-chart-line" aria-hidden="true"></i>Line Chart<i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+              <div style="cursor:pointer;color:var(--muted);font-size:18px;line-height:1"><i class="ti ti-x" aria-hidden="true"></i></div>
+            </div>
+          </div>
+          <div class="chart-placeholder">
+            <i class="ti ti-chart-line" aria-hidden="true"></i>
+            <span>Chart area — graph excluded per request</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-top:10px;font-size:10px;color:var(--muted)">
+            <span>9am</span><span>12pm</span><span>15pm</span><span>18pm</span><span>21pm</span><span>24pm</span><span>27pm</span><span>30pm</span><span>3feb</span><span>6feb</span><span>9feb</span><span>14feb</span>
+          </div>
+        </div>
+
+        <div class="activity-card">
+          <div class="activity-head">
+            <div class="activity-title">User Activity</div>
+            <span class="activity-more"><i class="ti ti-dots" aria-hidden="true"></i></span>
+          </div>
+
+          <div class="activity-item">
+            <div class="user-av"><i class="ti ti-user" aria-hidden="true"></i></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:0">
+                <span class="act-name">User</span><span class="act-dot"></span>
+              </div>
+              <div class="act-action">new comment</div>
+            </div>
+            <div class="act-time">4 minutes ago</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="user-av"><i class="ti ti-user" aria-hidden="true"></i></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center">
+                <span class="act-name">User</span>
+              </div>
+              <div class="act-action">ordered 2 items</div>
+            </div>
+            <div class="act-time">20 minutes ago</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="user-av"><i class="ti ti-user" aria-hidden="true"></i></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center">
+                <span class="act-name">User</span>
+              </div>
+              <div class="act-action">ordered 1 item</div>
+            </div>
+            <div class="act-time">30 minutes ago</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="user-av" style="background:#fff3e0"><i class="ti ti-user" aria-hidden="true" style="color:#f97316"></i></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center">
+                <span class="act-name">User</span>
+              </div>
+              <div class="act-action">left a review</div>
+            </div>
+            <div class="act-time">1 hour ago</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="user-av" style="background:#e6fff0"><i class="ti ti-user" aria-hidden="true" style="color:#22c55e"></i></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center">
+                <span class="act-name">User</span>
+              </div>
+              <div class="act-action">joined as member</div>
+            </div>
+            <div class="act-time">2 hours ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',function(){
+    this.closest('.tab-group').querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.nav-item').forEach(n=>{
+  n.addEventListener('click',function(){
+    document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
